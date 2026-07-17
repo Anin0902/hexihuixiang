@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人物档案｜河西回响</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="enhancements.css"><script src="music.js" defer></script></head>
+<body><header class="header"><a class="brand" href="index.html">河西回响</a><nav><a href="journey.html">历史历程</a><a class="active" href="archive.html">人物档案</a><a href="memory.html">精神回响</a><a href="museum.html">纪念馆导览</a><a href="quiz.html">知识问答</a></nav><a class="back" href="index.html">← 返回首页</a></header>
+<section class="page-hero"><p class="kicker">EXHIBITION 02 · 人物档案</p><h1>名字背后，<br>是共同的信仰</h1><p>点击人物卡片，进入独立生平档案。四个人物连接着西渡、转战、坚守与接应，也代表着无数有名和无名的西路军将士。</p></section><main id="grid" class="grid people-grid"></main>
+<script src="people.js"></script><script>const ids=['dong','li','chen','yang'];document.querySelector('#grid').innerHTML=ids.map(id=>{const p=PEOPLE[id];return `<a class="card" href="person.html?id=${id}"><span class="no">${p.no}</span><div class="portrait"><img src="${p.image}" alt="${p.name}${p.ai?'AI历史情境复原图':'历史照片'}"></div><h2>${p.name}</h2><p class="role">${p.role}</p><p class="summary">${p.summary}</p><b class="enter">查看完整生平 →</b></a>`}).join('')</script></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>知识问答｜河西回响</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="enhancements.css"></head>
+<body><header class="header"><a class="brand" href="index.html">河西回响</a><nav><a href="journey.html">历史历程</a><a href="archive.html">人物档案</a><a href="memory.html">精神回响</a><a href="museum.html">纪念馆导览</a><a class="active" href="quiz.html">知识问答</a></nav></header>
+<section class="quiz-hero"><p class="kicker">INTERACTIVE · 知识问答</p><h1>十问河西，<br>重走征程</h1><p>10道题的答案都能在历史历程、人物档案、精神回响和纪念馆导览中找到。每题作答后都会显示解析。</p></section><main class="quiz-shell"><div class="quiz-progress"><i id="bar"></i></div><section id="quiz"></section></main>
+<script>
+const qs=[
+ {q:'西路军河西征程大致发生在哪一时期？',o:['1934年1月至6月','1936年10月至1937年4月','1938年全年'],a:1,e:'历史时间轴开篇标明：1936年10月至1937年4月。'},
+ {q:'西路军河西征程开始于哪一行动？',o:['西渡黄河','飞夺泸定桥','强渡大渡河'],a:0,e:'1936年10月下旬，部队从靖远虎豹口一带西渡黄河。'},
+ {q:'红九军在1936年11月经历的惨烈战斗是？',o:['高台保卫战','古浪战斗','倪家营子战斗'],a:1,e:'历史时间轴第二章为古浪血战，红九军付出重大牺牲。'},
+ {q:'高台保卫战中壮烈牺牲的红五军军长是谁？',o:['董振堂','李先念','陈云'],a:0,e:'人物档案和高台事件页均介绍了红五军军长董振堂。'},
+ {q:'高台保卫战中与董振堂共同坚守、壮烈牺牲的红五军政治部主任是谁？',o:['杨克明','滕代远','程世才'],a:0,e:'杨克明任红五军政治部主任，1937年1月20日在高台战斗中牺牲。'},
+ {q:'率左支队穿越祁连山、最终抵达星星峡的是谁？',o:['陈云','董振堂','李先念'],a:2,e:'李先念、程世才率左支队余部在1937年4月底抵达星星峡。'},
+ {q:'在星星峡接应西路军左支队余部的中共中央代表包括谁？',o:['陈云、滕代远','董振堂、杨克明','徐向前、陈昌浩'],a:0,e:'人物档案记载陈云、滕代远受命前往星星峡接应。'},
+ {q:'下列哪一项属于网站概括的西路军精神内核？',o:['追求安逸','不畏艰险、浴血奋战','个人至上'],a:1,e:'精神回响页以“不畏艰险、浴血奋战”概括其英雄主义气概。'},
+ {q:'中国工农红军西路军纪念馆位于哪里？',o:['甘肃高台县','湖北红安县','江西瑞金市'],a:0,e:'纪念馆位于甘肃省张掖市高台县。'},
+ {q:'高台纪念馆官方公布的主题展厅数量是？',o:['4个','6个','8个'],a:2,e:'纪念馆导览页介绍：主馆设8个主题展厅，另有1个影视厅。'}
+];
+let i=0,score=0,done=false;const box=document.querySelector('#quiz'),bar=document.querySelector('#bar');
+function draw(){if(i===qs.length){box.innerHTML=`<div class="quiz-result"><p class="kicker">QUIZ COMPLETE</p><strong>${score}/10</strong><h2>${score>=8?'你已读懂这段河西征程':score>=6?'不错，再回望几个历史节点':'建议返回展厅，再走一次时间轴'}</h2><a class="button" href="journey.html">返回历史时间轴</a> <button class="quiz-next" onclick="location.reload()">重新答题</button></div>`;bar.style.width='100%';return}done=false;const x=qs[i];bar.style.width=(i/qs.length*100)+'%';box.innerHTML=`<article class="quiz-card"><small>QUESTION ${String(i+1).padStart(2,'0')} / 10</small><h2>${x.q}</h2><div class="quiz-options">${x.o.map((v,n)=>`<button data-n="${n}">${String.fromCharCode(65+n)}　${v}</button>`).join('')}</div><p class="quiz-explain" id="explain">请选择一个答案</p><button class="quiz-next" id="next" disabled>下一题 →</button></article>`;box.querySelectorAll('.quiz-options button').forEach(b=>b.onclick=()=>choose(+b.dataset.n));box.querySelector('#next').onclick=()=>{i++;draw()}}
+function choose(n){if(done)return;done=true;const x=qs[i],bs=[...box.querySelectorAll('.quiz-options button')];bs[x.a].classList.add('correct');if(n!==x.a)bs[n].classList.add('wrong');else score++;box.querySelector('#explain').textContent=(n===x.a?'回答正确。':'回答错误。')+x.e;box.querySelector('#next').disabled=false}draw();
+</script><script src="music.js"></script></body></html>

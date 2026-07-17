@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>河西回响｜西路军数字纪念馆</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="enhancements.css">
+  <style>html,body{width:100%;height:100%;overflow:hidden}.site-shell{width:100%;height:100%;margin:0;background:#111417}.site-frame{display:block;width:100%;height:100%;border:0;background:#111417}.shell-loading{position:fixed;z-index:1;inset:0;display:grid;place-items:center;color:#c39a5a;font:14px var(--text);letter-spacing:.18em;pointer-events:none}.site-frame.loaded+.shell-loading{display:none}</style>
+</head>
+<body class="site-shell shell-page">
+  <iframe class="site-frame" id="siteFrame" title="河西回响数字纪念馆"></iframe><div class="shell-loading">正在进入河西回响…</div>
+  <script>
+    const frame=document.querySelector('#siteFrame');
+    const raw=decodeURIComponent(location.hash.slice(1));
+    const safe=/^(home|journey|archive|person|memory|museum|event|quiz)\.html(?:\?[^#]*)?$/.test(raw)?raw:'home.html';
+    frame.src=safe;
+    frame.addEventListener('load',()=>frame.classList.add('loaded'));
+    addEventListener('message',e=>{if(e.source!==frame.contentWindow||!e.data)return;if(e.data.type==='route'){const route=e.data.route;if(/^(home|journey|archive|person|memory|museum|event|quiz)\.html(?:\?[^#]*)?$/.test(route))history.replaceState(null,'','#'+encodeURIComponent(route))}if(e.data.type==='title'&&e.data.title)document.title=e.data.title});
+    addEventListener('hashchange',()=>{const r=decodeURIComponent(location.hash.slice(1));if(/^(home|journey|archive|person|memory|museum|event|quiz)\.html(?:\?[^#]*)?$/.test(r)&&!frame.src.endsWith(r))frame.src=r});
+  </script>
+  <script src="music.js"></script>
+</body></html>
